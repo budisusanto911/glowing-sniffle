@@ -1,0 +1,4 @@
+interface:
+  display_name: "LibrarySecurity"
+  short_description: "Terapkan dan uji library RASP Android dan iOS"
+  default_prompt: "Gunakan $library-security untuk memetakan temuan ke kontrol, memperbaiki kode yang sesuai, dan menguji hasilnya."

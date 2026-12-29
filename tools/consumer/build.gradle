@@ -1,0 +1,40 @@
+// Isolated fixture copied to a temporary directory by verify_consumer.py.
+buildscript {
+    repositories { google(); mavenCentral() }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.2.0'
+        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.22'
+    }
+}
+apply plugin: 'com.android.application'
+apply plugin: 'org.jetbrains.kotlin.android'
+repositories { google(); mavenCentral() }
+
+android {
+    namespace 'org.example.raspsmoke'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'org.example.raspsmoke'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+        }
+    }
+    kotlinOptions { jvmTarget = '1.8' }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+dependencies {
+    implementation files('LibrarySecurity.aar')
+    if (project.hasProperty('withPlay')) {
+        implementation 'com.google.android.play:integrity:1.7.0'
+    }
+}

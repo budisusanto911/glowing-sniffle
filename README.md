@@ -2,12 +2,26 @@
 
 **LibrarySecurity** merupakan library Runtime Application Self-Protection (RASP) untuk aplikasi Android dan iOS. Aplikasi memilih operasi yang dilindungi. Backend memverifikasi bukti integritas, sesi aktif, dan hak akses pengguna sebelum menyimpan perubahan.
 
-**Status pilot internal** · Commit awal ini berisi dokumentasi dan aturan Git. Source SDK, artefak, dan backend belum dipublikasikan di repositori ini. Contoh di bawah memerlukan paket SDK terpisah.
+**Pilot 0.1.0-pilot.2** · Repositori ini memuat source kedua library, contoh integrasi, backend referensi dan pengujian. Bangun artefak dari source untuk pengujian internal.
+
+[Panduan Android](docs/integrasi-android.md) · [Panduan iOS](ios/README.md) · [Backend Play](docs/pilot-integrity.md) · [Matriks kontrol](docs/RASP-CONTROL-MATRIX.md) · [Verifikasi](docs/SECURITY-VERIFICATION.md)
 
 | Platform | Paket | Fitur pilot |
 |---|---|---|
 | Android API 24+ | AAR Kotlin | Pemeriksaan identitas aplikasi dan status debug, perlindungan UI, kebijakan WebView, integrasi Play Integrity opsional |
 | iOS 15+ | Swift Package | Registrasi kunci App Attest, penyimpanan ID kunci di Keychain, dan assertion per operasi |
+
+## Build dan verifikasi
+
+Untuk Android, siapkan JDK 17, Android SDK Platform 34 dan Build Tools 34.0.0. Atur `ANDROID_HOME` atau `sdk.dir` di `local.properties`. Jalankan dari root proyek.
+
+```sh
+./gradlew :security:check :security:lintRelease :security:exportAar
+```
+
+AAR tersedia di `dist/LibrarySecurity.aar`. Untuk menguji konsumen R8, adapter Play dan backend sekaligus, jalankan `python3 tools/verify_sdk.py --bundle` dengan Python 3.10+ dan `ANDROID_HOME`.
+
+Untuk iOS, gunakan folder [ios/](ios/) langsung di Xcode atau buat ZIP source dengan `python3 tools/package_ios.py`. Ikuti [langkah verifikasi iOS](ios/README.md#verifikasi) untuk pengujian Swift dan backend Python 3.12.
 
 ## Integrasi Android
 
